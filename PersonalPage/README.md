@@ -1,6 +1,29 @@
-# Quasar App (cv)
+# Personal website (Vue 3 + Quasar)
 
-Personal CVs and Resumes
+Source of [nascimentolaf.github.io](https://nascimentolaf.github.io/).
+
+## Editing content
+
+All text shown on the site (profile, experience, education, publications,
+awards, languages, CV files, social links) lives in
+[`src/data/profile.js`](src/data/profile.js). The pages only handle layout.
+The "About" paragraphs are in [`src/pages/IndexPage.vue`](src/pages/IndexPage.vue)
+because they contain links.
+
+- CV/resume PDFs: `public/CVs/` (listed in `documents` in `profile.js`)
+- Profile photo: `public/img/profile.jpg`
+- Colours and theme tokens (light/dark): `src/css/app.scss`
+
+## Deploying to GitHub Pages
+
+GitHub Pages serves the built files from the repository root. To rebuild and
+copy them there:
+
+```bash
+npm run deploy
+```
+
+Then commit and push the changes (including the root `index.html` and `assets/`).
 
 ## Install the dependencies
 ```bash

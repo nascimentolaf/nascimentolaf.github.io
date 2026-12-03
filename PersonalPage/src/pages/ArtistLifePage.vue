@@ -1,112 +1,138 @@
 <template>
-  <q-page class="artist-page">
-    <div class="artist-wrapper">
-      <div class="artist-card">
-        <div class="artist-text">
-          <p>
-            This page gathers my ongoing artistic work, including photographic
-            series, musical projects, performances, and experiments.
-          </p>
+  <q-page class="subpage">
+    <div class="container subpage__inner">
+      <header class="subpage__header">
+        <p class="eyebrow">Beyond engineering</p>
+        <h1 class="subpage__title">Artist's Life</h1>
+        <p class="subpage__lead muted">
+          This page gathers my ongoing artistic work, including photographic
+          series, musical projects, performances, and experiments.
+        </p>
+      </header>
 
-          <p>
-            Explore my
-            <a href="https://vsco.co/per-lentes-meas/gallery">Photography</a>,
-            and check out my
-            <a href="https://linktr.ee/placeholder.phc">Music</a>
-          </p>
+      <ul class="art-links">
+        <li v-for="item in links" :key="item.title" v-reveal>
+          <a
+            class="art-link card card--interactive"
+            :href="item.url"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="art-link__icon">
+              <q-icon :name="item.icon" size="28px" />
+            </span>
+            <span class="art-link__text">
+              <span class="art-link__title">{{ item.title }}</span>
+              <span class="muted">{{ item.description }}</span>
+            </span>
+            <q-icon name="north_east" size="20px" class="art-link__arrow" />
+          </a>
+        </li>
+      </ul>
 
-          <p>
-            For collaborations, exhibitions, performances, or commissions, feel
-            free to get in touch.
-          </p>
-        </div>
-      </div>
+      <p v-reveal class="art-note muted">
+        For collaborations, exhibitions, performances, or commissions, feel free
+        to
+        <a
+          href="https://www.linkedin.com/in/nascimentolaf"
+          target="_blank"
+          rel="noopener"
+          >get in touch</a
+        >.
+      </p>
     </div>
   </q-page>
 </template>
 
-<style>
-.artist-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px;
-
-  background: #0b0c10;
-  color: #e6e6e6;
-}
-
-.artist-wrapper {
-  width: 100%;
-  max-width: 820px;
-}
-
-.artist-card {
-  padding: 52px 40px;
-
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-}
-
-.artist-text {
-  font-size: 18px;
-  line-height: 1.85;
-  letter-spacing: 0.2px;
-
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.artist-text p {
-  margin: 0 0 18px 0;
-}
-
-.artist-text a {
-  color: #ffffff;
-  text-decoration: none;
-
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-  transition: border-color 0.2s ease, opacity 0.2s ease;
-}
-
-.artist-text a:hover {
-  border-color: rgba(255, 255, 255, 0.85);
-  opacity: 0.8;
-}
-
-/* responsive */
-@media (max-width: 768px) {
-  .artist-card {
-    padding: 32px 22px;
-  }
-
-  .artist-text {
-    font-size: 16px;
-    line-height: 1.75;
-  }
-}
-
-@media (max-width: 480px) {
-  .artist-page {
-    padding: 24px 16px;
-  }
-
-  .artist-card {
-    padding: 22px 18px;
-  }
-}
-</style>
-
 <script>
 import { defineComponent } from "vue";
 
+const links = [
+  {
+    title: "Photography",
+    description: "Photographic series on VSCO",
+    icon: "photo_camera",
+    url: "https://vsco.co/per-lentes-meas/gallery",
+  },
+  {
+    title: "Music",
+    description: "Musical projects and performances",
+    icon: "music_note",
+    url: "https://linktr.ee/placeholder.phc",
+  },
+];
+
 export default defineComponent({
-  name: "ArtistPage",
+  name: "ArtistLifePage",
+
+  setup() {
+    return { links };
+  },
 });
 </script>
+
+<style lang="scss">
+.art-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.art-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+  color: var(--text);
+
+  &:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+}
+
+.art-link__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.art-link__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.92rem;
+}
+
+.art-link__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.art-link__arrow {
+  margin-left: auto;
+  color: var(--text-subtle);
+  transition: transform 0.2s ease, color 0.2s ease;
+
+  .art-link:hover & {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+}
+
+.art-note {
+  font-size: 1.02rem;
+}
+</style>

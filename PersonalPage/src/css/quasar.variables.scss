@@ -1,25 +1,18 @@
 // Quasar SCSS (& Sass) Variables
 // --------------------------------------------------
-// To customize the look and feel of this app, you can override
-// the Sass/SCSS variables found in Quasar's source Sass/SCSS files.
+// Brand colours. Theme-aware colours (light / dark) live as CSS custom
+// properties in app.scss; these are the Quasar defaults they build upon.
 
-// Check documentation for full list of Quasar variables
+$primary   : #0f766e;
+$secondary : #334155;
+$accent    : #6366f1;
 
-// Your own variables (that are declared here) and Quasar's own
-// ones will be available out of the box in your .vue/.scss/.sass files
+$dark      : #111a2e;
+$dark-page : #0b1120;
 
-// It's highly recommended to change the default colors
-// to match your app's branding.
-// Tip: Use the "Theme Builder" on Quasar's documentation website.
+$positive  : #16a34a;
+$negative  : #dc2626;
+$info      : #0284c7;
+$warning   : #d97706;
 
-$primary   : #000000;
-$secondary : #26A69A;
-$accent    : #9C27B0;
-
-$dark      : #1D1D1D;
-$dark-page : #121212;
-
-$positive  : #21BA45;
-$negative  : #C10015;
-$info      : #31CCEC;
-$warning   : #F2C037;
+$typography-font-family : 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

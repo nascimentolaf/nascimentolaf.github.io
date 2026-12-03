@@ -1,8 +1,8 @@
 {
   "name": "cv",
   "version": "0.0.1",
-  "description": "Personal CVs and Resumes",
-  "productName": "Nascimento Alaf",
+  "description": "Alaf Nascimento: PhD student at Institut Polytechnique de Paris researching real-time scheduling for industrial 5G. Embedded systems & IoT engineer.",
+  "productName": "Alaf Nascimento",
   "author": "nascimentolaf <alaf.dns.me@gmail.com>",
   "private": true,
   "scripts": {
@@ -10,7 +10,8 @@
     "format": "prettier --write \"**/*.{js,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "echo \"No test specified\" && exit 0",
     "dev": "quasar dev",
-    "build": "quasar build"
+    "build": "quasar build",
+    "deploy": "quasar build && rm -rf ../assets ../img && cp -r dist/spa/. ../"
   },
   "dependencies": {
     "@quasar/extras": "^1.16.13",
