@@ -1,0 +1,1 @@
+import{b as r,P as e}from"./index.beaeb5ff.js";const o="theme";function a(){try{const t=localStorage.getItem(o);return t==="dark"||t==="light"?t:null}catch{return null}}function n(t){e.set(t);try{localStorage.setItem(o,t?"dark":"light")}catch{}}var c=r(()=>{const t=a();e.set(t===null?"auto":t==="dark")});export{c as default,a as getStoredTheme,n as setTheme};
