@@ -1,6 +1,8 @@
 // Global styles and design tokens.
 // Quasar toggles `body--light` / `body--dark` on <body>; every colour below
 // is a CSS custom property so both themes share the same component styles.
+// These colours are fallbacks: src/boot/theme.js overrides them with a random
+// harmonic palette on every page load.
 
 :root,
 .body--light {
