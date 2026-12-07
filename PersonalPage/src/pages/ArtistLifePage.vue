@@ -58,7 +58,7 @@ const links = [
     title: "Music",
     description: "Musical projects and performances",
     icon: "music_note",
-    url: "https://linktr.ee/placeholder.phc",
+    url: "https://www.instagram.com/olafhollow/",
   },
 ];
 
