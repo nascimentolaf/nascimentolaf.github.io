@@ -34,7 +34,7 @@ The values in `app.scss` are fallbacks that apply only if the palette script doe
 
 ## Content editing
 
-Edit `PersonalPage/src/data/profile.js` for structured profile content. Edit the Home page prose directly in `PersonalPage/src/pages/IndexPage.vue`. Replace files in `PersonalPage/public/CVs/` and `PersonalPage/public/img/` for CV documents and the profile photo.
+Edit `PersonalPage/src/data/profile.js` for structured profile content. The "Flash info" board above the About section (`PersonalPage/src/components/FlashBoard.vue`) reads its facts from `flashFacts` in the same file: each has a category, a Material icon, a short headline `value` shown on split-flap tiles, a sentence, and a link to a home-page `section` or a route (`to`). The board starts on a random fact, advances every 7 seconds, and pauses on hover, keyboard focus, when off-screen, or for visitors who prefer reduced motion. Edit the Home page prose directly in `PersonalPage/src/pages/IndexPage.vue`. Replace files in `PersonalPage/public/CVs/` and `PersonalPage/public/img/` for CV documents and the profile photo.
 
 ## Local development
 

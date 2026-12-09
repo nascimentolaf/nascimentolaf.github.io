@@ -79,6 +79,101 @@ export const highlights = [
   { value: "NASA", label: "challenge honorable mention" },
 ];
 
+// "Flash info" board at the top of the home page: one fact is shown at a time,
+// starting from a random one. `value` is the big headline (keep it short, it
+// gets a split-flap animation), `icon` is a Material icon name, and the link
+// goes either to a home-page section (`section`) or to a route (`to`).
+export const flashFacts = [
+  {
+    category: "Award",
+    icon: "rocket_launch",
+    value: "NASA",
+    text: "Honorable Mention in NASA's Find Me on the Moon challenge, with Selene Squad: a rover built to navigate and map the Shackleton Crater.",
+    cta: "See the award",
+    section: "awards",
+  },
+  {
+    category: "Industry",
+    icon: "precision_manufacturing",
+    value: "98%",
+    text: "of the targeted Siemens PLCs brought under centralized supervision at the SOLEIL synchrotron, over the S7 and SNMP protocols.",
+    cta: "Explore my experience",
+    section: "experience",
+  },
+  {
+    category: "Research",
+    icon: "lightbulb",
+    value: "VLC",
+    text: "Data sent through light: I designed visible light communication systems to monitor high-risk newborns in hospitals.",
+    cta: "Read the papers",
+    section: "publications",
+  },
+  {
+    category: "Mathematics",
+    icon: "functions",
+    value: "1 / 500",
+    text: "The only student of around 500 at my high school to earn an Honorable Mention at the Brazilian Public School Mathematics Olympiad.",
+    cta: "See all awards",
+    section: "awards",
+  },
+  {
+    category: "Tinkering",
+    icon: "bolt",
+    value: "Tesla",
+    text: "Before engineering school, I built a Tesla coil throwing electric arcs, then won 1st place at a science fair by powering lamps wirelessly.",
+    cta: "See the science fair story",
+    section: "awards",
+  },
+  {
+    category: "PhD",
+    icon: "cell_tower",
+    value: "5G NR",
+    text: "My PhD tackles real-time scheduling so that critical industrial SCADA systems can meet their deadlines over 5G.",
+    cta: "Discover my path",
+    section: "education",
+  },
+  {
+    category: "Languages",
+    icon: "translate",
+    value: "178/180",
+    text: "on the Cambridge Linguaskill test. English is one of my four working languages, alongside Portuguese, French and Spanish.",
+    cta: "See my languages",
+    section: "more",
+  },
+  {
+    category: "Two countries",
+    icon: "flight_takeoff",
+    value: "BR → FR",
+    text: "A double degree across the Atlantic: Electrical Engineering at UFES in Brazil, then an MSc at Télécom Paris as a BRAFITEC scholar.",
+    cta: "See my education",
+    section: "education",
+  },
+  {
+    category: "IoT",
+    icon: "router",
+    value: "Matter",
+    text: "At Orange, I built remote access to Matter smart-home devices, running on an ARM Cortex-A IoT gateway.",
+    cta: "Explore my experience",
+    section: "experience",
+  },
+  {
+    category: "Outreach",
+    icon: "museum",
+    value: "Museum",
+    text: "Before the lab, I was a mediator at the UFES Museum of Life Sciences, introducing the museum to its visitors.",
+    cta: "See my volunteering",
+    section: "more",
+  },
+  {
+    category: "Off the clock",
+    icon: "photo_camera",
+    value: "Artist",
+    text: "Away from schedulers and base stations, I keep an artistic practice in photography and music.",
+    cta: "Visit my artist's life",
+    to: "/ArtistLife",
+  },
+];
+
 export const researchInterests = [
   "Real-time systems",
   "Embedded software",

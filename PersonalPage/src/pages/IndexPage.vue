@@ -75,6 +75,8 @@
 
       <!-- Content -->
       <div class="content">
+        <FlashBoard v-reveal class="home__flash" />
+
         <section id="about" class="section">
           <SectionHeading index="01" title="About" />
           <div v-reveal class="prose">
@@ -334,6 +336,7 @@
 
 <script>
 import { defineComponent, onBeforeUnmount, onMounted, ref } from "vue";
+import FlashBoard from "components/FlashBoard.vue";
 import SectionHeading from "components/SectionHeading.vue";
 import SocialLinks from "components/SocialLinks.vue";
 import {
@@ -354,7 +357,7 @@ import { scrollToSection } from "src/utils/scroll";
 export default defineComponent({
   name: "IndexPage",
 
-  components: { SectionHeading, SocialLinks },
+  components: { FlashBoard, SectionHeading, SocialLinks },
 
   setup() {
     const activeSection = ref(sections[0].id);
@@ -616,6 +619,14 @@ export default defineComponent({
 }
 
 // ---------- Content sections ----------
+
+.home__flash {
+  margin-top: 16px;
+
+  @media (min-width: 1024px) {
+    margin-top: 8px;
+  }
+}
 
 .section {
   padding: 48px 0;
