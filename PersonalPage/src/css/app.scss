@@ -45,9 +45,10 @@
 
 :root {
   --header-h: 64px;
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 4px;
+  --radius-sm: 3px;
   --container: 1180px;
+  --font-display: 'Anybody', 'Arial Black', Impact, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -105,10 +106,7 @@ a {
 // ---------- Shared building blocks ----------
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--accent);
 }
 
@@ -162,19 +160,19 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.6;
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
   white-space: nowrap;
 }
 
 // Buttons built on q-btn, styled with theme tokens.
 .btn {
-  border-radius: 10px !important;
+  border-radius: var(--radius-sm) !important;
   font-weight: 600;
   letter-spacing: 0.01em;
   padding: 6px 18px !important;
@@ -223,15 +221,6 @@ a {
 }
 
 // Sub-pages (CV, Artist's Life)
-.subpage {
-  background: radial-gradient(
-    900px 500px at 100% -10%,
-    var(--glow),
-    transparent 65%
-  );
-  background-repeat: no-repeat;
-}
-
 .subpage__inner {
   max-width: 880px;
   padding-top: 56px;
@@ -240,18 +229,16 @@ a {
 
 .subpage__header {
   margin-bottom: 40px;
-
-  .eyebrow {
-    margin: 0 0 8px;
-  }
 }
 
 .subpage__title {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 4.75rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 0.95;
+  letter-spacing: 0;
+  font-variation-settings: "wdth" 110;
   color: var(--text);
 }
 

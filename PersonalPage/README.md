@@ -12,6 +12,9 @@ because they contain links.
 
 - CV/resume PDFs: `public/CVs/` (listed in `documents` in `profile.js`)
 - Profile photo: `public/img/profile.jpg`
+- Opening line of the home page: `profile.statement`
+- Wave at the top of the home page: `spectrum`
+- Artist's Life links: `artLinks`
 - Default (fallback) colours and theme tokens (light/dark): `src/css/app.scss`
 - Random palette generation and theme initialization: `src/boot/theme.js`
 
@@ -20,7 +23,7 @@ because they contain links.
 Each page load picks a random harmonic palette: a base hue, plus an accent
 that is analogous or complementary to it. A light and a dark version are both
 built from those hues, so the theme toggle keeps the same colour for the whole
-visit; a reload picks a new one. Text and accent colours are adjusted until
+visit; a reload, or the wavelength button in the header, picks a new one. Text and accent colours are adjusted until
 they reach WCAG AA contrast (4.5:1) on every background, whatever the hue. The
 palette overrides the defaults in `src/css/app.scss`, which only apply if the
 script does not run.

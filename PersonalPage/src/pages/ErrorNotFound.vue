@@ -1,13 +1,14 @@
 <template>
   <div class="not-found">
-    <p class="eyebrow">Error 404</p>
-    <h1 class="not-found__title">Page not found</h1>
-    <p class="muted">The page you're looking for doesn't exist or has moved.</p>
+    <h1 class="not-found__title">Deadline missed</h1>
+    <p class="muted">
+      In a real-time system, an answer that never arrives is a failure. This
+      page doesn't exist or has moved (error 404).
+    </p>
     <q-btn
       unelevated
       no-caps
       class="btn btn--solid"
-      icon="arrow_back"
       label="Back to home"
       to="/"
     />
@@ -26,29 +27,33 @@ export default defineComponent({
 .not-found {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
+  max-width: 880px;
   min-height: 100vh;
+  margin: 0 auto;
   padding: 24px;
-  text-align: center;
-  background: radial-gradient(600px 400px at 50% 30%, var(--glow), transparent 70%);
 
   p {
+    max-width: 34rem;
     margin: 0;
+    font-size: 1.1rem;
   }
 
   .btn {
-    margin-top: 16px;
+    margin-top: 12px;
   }
 }
 
 .not-found__title {
   margin: 0;
-  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 6rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-variation-settings: "wdth" 70;
+  letter-spacing: 0;
+  line-height: 0.95;
   color: var(--text);
 }
 </style>

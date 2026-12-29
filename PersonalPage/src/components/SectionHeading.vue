@@ -1,45 +1,46 @@
 <template>
-  <header class="section-heading">
-    <span class="eyebrow">{{ index }}</span>
-    <h2>{{ title }}</h2>
-    <span class="section-heading__rule" aria-hidden="true" />
-  </header>
+  <h2 class="section-heading" :style="{ '--wdth': width }">{{ title }}</h2>
 </template>
 
 <script>
-import { defineComponent } from "vue";
+import { computed, defineComponent } from "vue";
+import { sections } from "src/data/profile";
 
+const WIDEST = 150;
+const NARROWEST = 70;
+
+// Headings get narrower down the page, like the wavelengths in the hero.
 export default defineComponent({
   name: "SectionHeading",
 
   props: {
-    index: { type: String, default: "" },
+    // Id of the section in `sections` (profile.js): sets the letter width.
+    section: { type: String, required: true },
     title: { type: String, required: true },
+  },
+
+  setup(props) {
+    const width = computed(() => {
+      const i = Math.max(sections.findIndex(({ id }) => id === props.section), 0);
+      return Math.round(
+        WIDEST - ((WIDEST - NARROWEST) * i) / Math.max(sections.length - 1, 1)
+      );
+    });
+    return { width };
   },
 });
 </script>
 
 <style lang="scss">
 .section-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 28px;
-
-  h2 {
-    margin: 0;
-    font-size: 1.6rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-}
-
-.section-heading__rule {
-  flex: 1;
-  height: 1px;
-  align-self: center;
-  background: var(--border);
+  margin: 0 0 28px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0;
+  font-variation-settings: "wdth" var(--wdth);
+  color: var(--text);
+  text-wrap: balance;
 }
 </style>

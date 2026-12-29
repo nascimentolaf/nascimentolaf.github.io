@@ -2,7 +2,6 @@
   <q-page class="subpage">
     <div class="container subpage__inner">
       <header class="subpage__header">
-        <p class="eyebrow">Documents</p>
         <h1 class="subpage__title">CV &amp; Resume</h1>
         <p class="subpage__lead muted">
           Download my latest academic CV or my one-page resume. For a quick
@@ -120,7 +119,7 @@ export default defineComponent({
   place-items: center;
   width: 56px;
   height: 56px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   color: var(--accent);
   background: var(--accent-soft);
 }

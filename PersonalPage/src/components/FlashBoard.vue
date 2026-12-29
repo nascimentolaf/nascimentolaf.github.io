@@ -339,52 +339,12 @@ export default defineComponent({
   isolation: isolate;
   overflow: hidden;
   padding: 20px 20px 12px;
-  border: 1px solid transparent;
-  border-radius: 18px;
-  // Gradient border: an accent sweep across opposite corners.
-  background: linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box,
-    linear-gradient(
-        135deg,
-        var(--accent),
-        var(--border) 38%,
-        var(--border) 62%,
-        var(--accent)
-      )
-      border-box;
-  box-shadow: 0 24px 48px -30px var(--glow);
-
-  .body--light & {
-    box-shadow: var(--shadow), 0 24px 48px -30px var(--glow);
-  }
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
 
   @media (min-width: 640px) {
     padding: 26px 32px 14px;
-  }
-
-  // Dotted texture, fading in towards the bottom-right corner.
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: radial-gradient(var(--border) 1.2px, transparent 1.4px);
-    background-size: 16px 16px;
-    -webkit-mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
-    mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
-    pointer-events: none;
-  }
-
-  // Soft accent glow in the top-left corner.
-  &::after {
-    content: "";
-    position: absolute;
-    top: -180px;
-    left: -140px;
-    z-index: -1;
-    width: 380px;
-    height: 380px;
-    background: radial-gradient(closest-side, var(--glow), transparent);
-    pointer-events: none;
   }
 
   p {
@@ -440,19 +400,14 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--text);
 }
 
 .flash__hint {
   display: none;
   margin-left: -4px;
-  letter-spacing: 0.06em;
-  text-transform: none;
+  font-weight: 400;
   color: var(--text-subtle);
 
   @media (min-width: 640px) {
@@ -556,7 +511,7 @@ export default defineComponent({
   min-width: 1.05em;
   height: 1.4em;
   padding: 0 0.08em;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: var(--accent);
   background: var(--accent-soft);
   box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--accent) 16%, transparent);

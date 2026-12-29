@@ -5,6 +5,8 @@ export const profile = {
   name: "Alaf Nascimento",
   role: "PhD Student · IP Paris",
   headline: "Real-time Algorithms Applied to Industrial 5G",
+  // The opening line of the home page.
+  statement: "I work with light. Mostly the kind you can't see.",
   tagline:
     "I research real-time scheduling for 5G networks in critical industrial systems, building on 5+ years of R&D in embedded systems and IoT.",
   location: "Paris, France",
@@ -70,6 +72,79 @@ export const sections = [
   { id: "publications", label: "Publications" },
   { id: "awards", label: "Awards" },
   { id: "more", label: "Languages & more" },
+  { id: "hello", label: "Say hello" },
+];
+
+// The wave at the top of the home page: one stop per project, from the longest
+// wavelength to the shortest. `current` is selected first, `visible` stops are
+// drawn in colour, and the wave goes flat at the `dark` one (keep it last).
+// Keep `wavelength` factual: note where each range comes from.
+// The layout expects 6 stops. Links work as in `flashFacts` below.
+export const spectrum = [
+  {
+    label: "Tesla coil",
+    // TV flyback driven by a transistor: typically 15 to 50 kHz.
+    wavelength: "20 to 6 km",
+    text: "It started at school with a Tesla coil throwing arcs a few centimeters long. The next year I lit lamps without wires and won the science fair.",
+    cta: "See the science fair awards",
+    section: "awards",
+  },
+  {
+    label: "5G",
+    // 5G NR frequency ranges (3GPP FR1 and FR2): 410 MHz to 71 GHz.
+    wavelength: "73 cm to 4 mm",
+    text: "My PhD: scheduling radio traffic so that critical industrial systems get their data over 5G on time.",
+    cta: "See my PhD",
+    section: "education",
+    current: true,
+  },
+  {
+    label: "Data by light",
+    wavelength: "700 to 400 nm",
+    text: "In Brazil I designed systems that send data through visible light, to monitor high-risk newborns in hospitals.",
+    cta: "Read the papers",
+    section: "publications",
+    visible: true,
+  },
+  {
+    label: "Photography",
+    wavelength: "700 to 400 nm",
+    text: "Same wavelengths, no data rate. I take photographs, and I make music too, though that one isn't light.",
+    cta: "Visit my artist's life",
+    to: "/ArtistLife",
+    visible: true,
+  },
+  {
+    label: "Synchrotron",
+    wavelength: "infrared to X-rays",
+    text: "SOLEIL produces light from infrared to X-rays. I worked on the system that keeps watch over its industrial controllers.",
+    cta: "Explore my experience",
+    section: "experience",
+  },
+  {
+    label: "Lunar crater",
+    wavelength: "no direct sunlight",
+    text: "The floor of Shackleton Crater, at the Moon's south pole, lies in permanent shadow: only faint reflected light gets in. Our team designed a rover to map it, and got an Honorable Mention in a NASA challenge.",
+    cta: "See the award",
+    section: "awards",
+    dark: true,
+  },
+];
+
+// Artist's Life page.
+export const artLinks = [
+  {
+    title: "Photography",
+    name: "Per lentes meas",
+    description: "Photographic series on VSCO",
+    url: "https://vsco.co/per-lentes-meas/gallery",
+  },
+  {
+    title: "Music",
+    name: "Olafhollow",
+    description: "Musical projects and performances, on Instagram",
+    url: "https://www.instagram.com/olafhollow/",
+  },
 ];
 
 export const highlights = [

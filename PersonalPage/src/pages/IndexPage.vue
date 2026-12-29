@@ -1,58 +1,37 @@
 <template>
   <q-page class="home">
-    <div class="container home__grid">
-      <!-- Profile: stacked hero on mobile, sticky column on desktop -->
-      <aside class="profile">
-        <div class="profile__intro">
-          <img
-            class="profile__photo"
-            :src="profile.photo"
-            :alt="`Portrait of ${profile.name}`"
-            width="104"
-            height="104"
-          />
-          <p class="eyebrow profile__role">{{ profile.role }}</p>
-          <h1 class="profile__name">{{ profile.name }}</h1>
-          <p class="profile__headline">{{ profile.headline }}</p>
-          <p class="profile__tagline muted">{{ profile.tagline }}</p>
-          <p class="profile__location muted">
-            <q-icon name="place" size="18px" /> {{ profile.location }}
+    <header class="hero container">
+      <ChirpName :name="profile.name" />
+      <div class="hero__row">
+        <img
+          class="hero__photo"
+          :src="profile.photo"
+          :alt="`Portrait of ${profile.name}`"
+          width="104"
+          height="104"
+        />
+        <div class="hero__text">
+          <p class="hero__statement">{{ profile.statement }}</p>
+          <p class="hero__tagline muted">
+            {{ profile.role }}. {{ profile.tagline }}
           </p>
-
-          <div class="profile__cta">
-            <q-btn
-              unelevated
-              no-caps
-              class="btn btn--solid"
-              icon="description"
-              label="CV & Resume"
-              to="/CV"
-            />
-            <q-btn
-              v-if="profile.email"
-              flat
-              no-caps
-              class="btn btn--outline"
-              icon="mail"
-              label="Email me"
-              type="a"
-              :href="`mailto:${profile.email}`"
-            />
-            <q-btn
-              v-else
-              flat
-              no-caps
-              class="btn btn--outline"
-              icon="chat"
-              label="Get in touch"
-              type="a"
-              href="https://www.linkedin.com/in/nascimentolaf"
-              target="_blank"
-              rel="noopener"
-            />
-          </div>
         </div>
+        <div class="hero__cta">
+          <q-btn
+            unelevated
+            no-caps
+            class="btn btn--solid"
+            label="CV & Resume"
+            to="/CV"
+          />
+          <SocialLinks class="hero__socials" />
+        </div>
+      </div>
+      <SpectrumBand />
+    </header>
 
+    <div class="container home__grid">
+      <aside class="side">
         <nav class="section-nav" aria-label="Sections">
           <ul>
             <li v-for="section in sections" :key="section.id">
@@ -63,14 +42,11 @@
                 :aria-current="activeSection === section.id ? 'true' : null"
                 @click="scrollToSection(section.id)"
               >
-                <span class="section-nav__line" aria-hidden="true" />
                 {{ section.label }}
               </button>
             </li>
           </ul>
         </nav>
-
-        <SocialLinks class="profile__socials" />
       </aside>
 
       <!-- Content -->
@@ -78,8 +54,11 @@
         <FlashBoard v-reveal class="home__flash" />
 
         <section id="about" class="section">
-          <SectionHeading index="01" title="About" />
+          <SectionHeading section="about" title="About" />
           <div v-reveal class="prose">
+            <p class="prose__lead">
+              I like systems that have no excuse for being late.
+            </p>
             <p>
               I'm a PhD student at the
               <a href="https://www.ip-paris.fr/en" target="_blank" rel="noopener"
@@ -143,13 +122,13 @@
         </section>
 
         <section id="experience" class="section">
-          <SectionHeading index="02" title="Experience" />
+          <SectionHeading section="experience" title="Experience" />
           <ol class="timeline">
             <li
               v-for="job in experience"
               :key="job.position + job.period"
               v-reveal
-              class="timeline__item card card--interactive"
+              class="timeline__item"
             >
               <p class="timeline__period">{{ job.period }}</p>
               <div class="timeline__body">
@@ -189,13 +168,13 @@
         </section>
 
         <section id="education" class="section">
-          <SectionHeading index="03" title="Education" />
+          <SectionHeading section="education" title="Education" />
           <ol class="timeline">
             <li
               v-for="edu in education"
               :key="edu.degree"
               v-reveal
-              class="timeline__item card card--interactive"
+              class="timeline__item"
             >
               <p class="timeline__period">{{ edu.period }}</p>
               <div class="timeline__body">
@@ -220,7 +199,7 @@
         </section>
 
         <section id="publications" class="section">
-          <SectionHeading index="04" title="Publications" />
+          <SectionHeading section="publications" title="Publications" />
           <ol class="publications">
             <li
               v-for="(pub, i) in publications"
@@ -250,17 +229,15 @@
         </section>
 
         <section id="awards" class="section">
-          <SectionHeading index="05" title="Honours & Awards" />
+          <SectionHeading section="awards" title="Honours & Awards" />
           <ul class="awards">
             <li
               v-for="award in awards"
               :key="award.title"
               v-reveal
-              class="award card card--interactive"
+              class="award"
             >
-              <div class="award__icon">
-                <q-icon :name="award.icon" size="22px" />
-              </div>
+              <q-icon :name="award.icon" size="32px" class="award__icon" />
               <p class="timeline__period">{{ award.year }}</p>
               <h3 class="award__title">{{ award.title }}</h3>
               <p class="award__org">{{ award.org }}</p>
@@ -279,9 +256,9 @@
         </section>
 
         <section id="more" class="section">
-          <SectionHeading index="06" title="Languages & Volunteering" />
+          <SectionHeading section="more" title="Languages & Volunteering" />
           <div class="more-grid">
-            <div v-reveal class="card">
+            <div v-reveal>
               <h3 class="subheading">
                 <q-icon name="translate" size="20px" /> Languages
               </h3>
@@ -314,7 +291,7 @@
               </ul>
             </div>
 
-            <div v-reveal class="card">
+            <div v-reveal>
               <h3 class="subheading">
                 <q-icon name="volunteer_activism" size="20px" /> Volunteering
               </h3>
@@ -329,6 +306,24 @@
             </div>
           </div>
         </section>
+
+        <section id="hello" class="section">
+          <SectionHeading section="hello" title="Say hello" />
+          <LightMessage />
+          <p class="hello__note">
+            That message never leaves your screen. To reach me for real,
+            <a v-if="profile.email" :href="`mailto:${profile.email}`"
+              >send me an email</a
+            >
+            <a
+              v-else
+              href="https://www.linkedin.com/in/nascimentolaf"
+              target="_blank"
+              rel="noopener"
+              >write to me on LinkedIn</a
+            >. I'm in {{ profile.location }}.
+          </p>
+        </section>
       </div>
     </div>
   </q-page>
@@ -336,9 +331,12 @@
 
 <script>
 import { defineComponent, onBeforeUnmount, onMounted, ref } from "vue";
+import ChirpName from "components/ChirpName.vue";
 import FlashBoard from "components/FlashBoard.vue";
+import LightMessage from "components/LightMessage.vue";
 import SectionHeading from "components/SectionHeading.vue";
 import SocialLinks from "components/SocialLinks.vue";
+import SpectrumBand from "components/SpectrumBand.vue";
 import {
   authorMe,
   awards,
@@ -357,7 +355,14 @@ import { scrollToSection } from "src/utils/scroll";
 export default defineComponent({
   name: "IndexPage",
 
-  components: { FlashBoard, SectionHeading, SocialLinks },
+  components: {
+    ChirpName,
+    FlashBoard,
+    LightMessage,
+    SectionHeading,
+    SocialLinks,
+    SpectrumBand,
+  },
 
   setup() {
     const activeSection = ref(sections[0].id);
@@ -428,93 +433,98 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
-.home {
-  background: radial-gradient(
-      1000px 600px at 0% -10%,
-      var(--glow),
-      transparent 65%
-    ),
-    radial-gradient(800px 500px at 100% 30%, var(--glow), transparent 70%);
-  background-repeat: no-repeat;
-}
-
 .home__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 72px;
+  }
 }
 
-// ---------- Profile ----------
+// ---------- Hero ----------
 
-.profile {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: 48px 0 8px;
+.hero {
+  padding-top: 32px;
+  padding-bottom: 56px;
+
+  @media (min-width: 1024px) {
+    padding-top: 40px;
+  }
 }
 
-.profile__photo {
+.hero__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin: 28px 0 24px;
+
+  @media (min-width: 700px) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 28px;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+.hero__photo {
   display: block;
   width: 104px;
   height: 104px;
-  margin-bottom: 20px;
-  border-radius: 50%;
+  border-radius: var(--radius);
   object-fit: cover;
-  border: 3px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent), 0 12px 30px var(--glow);
 }
 
-.profile__role {
-  margin: 0 0 8px;
-}
-
-.profile__name {
+.hero__statement {
   margin: 0;
-  font-size: clamp(2.25rem, 6vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.45rem, 3.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--text);
   text-wrap: balance;
 }
 
-.profile__headline {
-  margin: 12px 0 0;
-  font-size: clamp(1.1rem, 2.6vw, 1.3rem);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--text);
-  text-wrap: balance;
+.hero__tagline {
+  max-width: 40rem;
+  margin: 10px 0 0;
+  font-size: 1.05rem;
+  text-wrap: pretty;
 }
 
-.profile__tagline {
-  max-width: 34rem;
-  margin: 14px 0 0;
-  font-size: 1.02rem;
-}
-
-.profile__location {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 12px 0 0;
-  font-size: 0.95rem;
-}
-
-.profile__cta {
+.hero__cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
+  align-items: center;
+  gap: 8px 12px;
+
+  @media (min-width: 700px) {
+    grid-column: 2;
+  }
+
+  @media (min-width: 1024px) {
+    flex-direction: column;
+    align-items: flex-end;
+    grid-column: auto;
+  }
 }
 
-.profile__socials {
-  margin-left: -8px;
-}
+// ---------- Section navigation (desktop only) ----------
 
-// Section navigation (desktop only)
-.section-nav {
+.side {
   display: none;
+
+  @media (min-width: 1024px) {
+    display: block;
+  }
+}
+
+.section-nav {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
 
   ul {
     margin: 0;
@@ -524,109 +534,26 @@ export default defineComponent({
 }
 
 .section-nav__item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   padding: 5px 0;
   border: 0;
   background: none;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
+  font: inherit;
+  text-align: left;
+  color: var(--text-muted);
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
 
-  &:hover,
-  &.is-active {
+  &:hover {
     color: var(--text);
   }
 
   &.is-active {
+    font-weight: 700;
     color: var(--accent);
   }
 }
 
-.section-nav__line {
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  background: currentColor;
-  transition: width 0.25s ease;
-
-  .section-nav__item:hover &,
-  .section-nav__item.is-active & {
-    width: 56px;
-  }
-}
-
-// Desktop: two columns with a sticky profile
-@media (min-width: 1024px) {
-  .home__grid {
-    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
-    gap: 64px;
-  }
-
-  .profile {
-    justify-content: space-between;
-    gap: 24px;
-    padding: 48px 0 32px;
-  }
-
-  .profile__photo {
-    width: 88px;
-    height: 88px;
-    margin-bottom: 16px;
-  }
-
-  .profile__name {
-    font-size: 2.6rem;
-  }
-
-  .profile__cta {
-    margin-top: 20px;
-  }
-
-  .section-nav {
-    display: block;
-  }
-
-  .content {
-    padding-top: 40px;
-  }
-}
-
-// Sticky only when the viewport is tall enough to show the whole column.
-@media (min-width: 1024px) and (min-height: 760px) {
-  .profile {
-    position: sticky;
-    top: var(--header-h);
-    height: calc(100vh - var(--header-h));
-    max-height: 920px;
-    // safety net on short screens: scroll the column instead of clipping it
-    overflow-y: auto;
-    scrollbar-width: none;
-    // room for the photo ring, which overflow would otherwise clip
-    margin-left: -8px;
-    padding-left: 8px;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-}
-
 // ---------- Content sections ----------
-
-.home__flash {
-  margin-top: 16px;
-
-  @media (min-width: 1024px) {
-    margin-top: 8px;
-  }
-}
 
 .section {
   padding: 48px 0;
@@ -649,6 +576,17 @@ export default defineComponent({
     color: var(--text);
     font-weight: 600;
   }
+
+  .prose__lead {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+  }
+}
+
+.hello__note {
+  margin: 20px 0 0;
 }
 
 .highlights {
@@ -668,17 +606,15 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
 
 .highlight__value {
-  font-size: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
   font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -0.02em;
   color: var(--accent);
 }
 
@@ -693,7 +629,6 @@ export default defineComponent({
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -701,11 +636,13 @@ export default defineComponent({
 
 .timeline__item {
   display: grid;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
 
   @media (min-width: 640px) {
-    grid-template-columns: 120px minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr);
     gap: 24px;
   }
 }
@@ -713,19 +650,15 @@ export default defineComponent({
 .timeline__period {
   margin: 0;
   padding-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
+  color: var(--accent);
 }
 
 .timeline__title {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--text);
 }
 
@@ -852,7 +785,7 @@ export default defineComponent({
 .awards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 32px 40px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -865,6 +798,8 @@ export default defineComponent({
 .award {
   display: flex;
   flex-direction: column;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 
   p {
     margin: 0;
@@ -877,14 +812,8 @@ export default defineComponent({
 }
 
 .award__icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin-bottom: 16px;
-  border-radius: 12px;
+  margin-bottom: 14px;
   color: var(--accent);
-  background: var(--accent-soft);
 }
 
 .award__title {
@@ -912,7 +841,7 @@ export default defineComponent({
 .more-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 40px;
 
   @media (min-width: 900px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

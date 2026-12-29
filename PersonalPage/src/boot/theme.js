@@ -1,6 +1,6 @@
 import { boot } from "quasar/wrappers";
 import { Dark } from "quasar";
-import { watch } from "vue";
+import { ref, watch } from "vue";
 
 // Theme preference: follows the operating system ("auto") until the visitor
 // picks a theme with the toggle; that choice is then remembered.
@@ -85,7 +85,7 @@ function lightTokens(neutralHue, accentHue) {
   const onGrounds = () => grounds;
   // Accent text also sits on its own tint (chips, active nav links), and
   // white button text sits on the accent: WHITE in `grounds` covers that.
-  const accent = readable(accentHue, 68, 34, -1, (colour) => [
+  const accent = readable(accentHue, 82, 40, -1, (colour) => [
     ...grounds,
     blend(colour, 0.1, bg),
     blend(colour, 0.1, WHITE),
@@ -116,7 +116,7 @@ function darkTokens(neutralHue, accentHue) {
   const surface = hslToRgb(neutralHue, 25, 18);
   const grounds = [bg, elevated, blend(surface, 0.48, bg), blend(surface, 0.84, bg)];
   const onGrounds = () => grounds;
-  const accent = readable(accentHue, 72, 72, 1, (colour) => [
+  const accent = readable(accentHue, 90, 66, 1, (colour) => [
     ...grounds,
     blend(colour, 0.13, bg),
     blend(colour, 0.13, elevated),
@@ -144,6 +144,27 @@ function darkTokens(neutralHue, accentHue) {
   };
 }
 
+// Approximate dominant wavelength (nm) of the screen colours, by hue.
+const HUE_TO_NM = [
+  [0, 611],
+  [30, 590],
+  [60, 570],
+  [120, 549],
+  [180, 491],
+  [240, 464],
+  [255, 440],
+];
+
+// Hues past violet (purples, magentas) match no single wavelength: null.
+function wavelengthOf(hue) {
+  for (let i = 1; i < HUE_TO_NM.length; i++) {
+    const [h0, nm0] = HUE_TO_NM[i - 1];
+    const [h1, nm1] = HUE_TO_NM[i];
+    if (hue <= h1) return Math.round(nm0 + ((hue - h0) / (h1 - h0)) * (nm1 - nm0));
+  }
+  return null;
+}
+
 // One random harmonic palette, as CSS custom properties for each theme.
 export function createHarmonicPalette() {
   const baseHue = randomBetween(0, 360);
@@ -153,6 +174,7 @@ export function createHarmonicPalette() {
   const neutralHue = (baseHue + randomBetween(-8, 8) + 360) % 360;
 
   return {
+    wavelength: wavelengthOf(accentHue),
     light: lightTokens(neutralHue, accentHue),
     dark: darkTokens(neutralHue, accentHue),
   };
@@ -189,6 +211,19 @@ function syncThemeColor(palette) {
   });
 }
 
+let current = null;
+
+// Wavelength of the current accent colour in nm, or null if it has none.
+export const tuning = ref(null);
+
+// Draws a new random palette and applies it.
+export function retune() {
+  current = createHarmonicPalette();
+  installPalette(current);
+  syncThemeColor(current);
+  tuning.value = current.wavelength;
+}
+
 export function getStoredTheme() {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
@@ -211,11 +246,9 @@ export default boot(() => {
   const stored = getStoredTheme();
   Dark.set(stored === null ? "auto" : stored === "dark");
 
-  const palette = createHarmonicPalette();
-  installPalette(palette);
+  retune();
   watch(
     () => Dark.isActive,
-    () => syncThemeColor(palette),
-    { immediate: true }
+    () => syncThemeColor(current)
   );
 });

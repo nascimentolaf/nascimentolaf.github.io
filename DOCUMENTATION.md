@@ -9,13 +9,24 @@ This repository hosts Alaf Nascimento's personal portfolio at `nascimentolaf.git
 - `PersonalPage/src/data/profile.js` is the content source for profile details, experience, education, publications, awards, languages, volunteering, documents, and social links.
 - `PersonalPage/src/pages/` contains the Home, CV/Resume, Artist's Life, and 404 views.
 - `PersonalPage/src/layouts/MainLayout.vue` provides the shared header, navigation, drawer, and footer.
-- `PersonalPage/src/components/` contains reusable section headings, social links, and the theme toggle.
+- `PersonalPage/src/components/` contains the hero name and wave, section headings, the Flash info board, the light transmitter, social links, and the theme and colour buttons.
 - `PersonalPage/src/boot/theme.js` initializes and manages the light/dark theme and generated accent palette.
 - `PersonalPage/src/css/app.scss` defines global layout and the default (fallback) theme-aware CSS custom properties.
 - `PersonalPage/src/router/routes.js` defines application routes.
 - `PersonalPage/src/utils/scroll.js` implements smooth in-page navigation.
 - `PersonalPage/public/` contains the profile image and downloadable PDFs. Quasar copies this directory into the build output.
 - `assets/` and the root `index.html` are generated GitHub Pages deployment files.
+
+## Design concept
+
+The site is built around light at different wavelengths, which links the Tesla coil, 5G, visible light communication, photography, the SOLEIL synchrotron and the Moon rover.
+
+- `ChirpName.vue` sets the name from stretched to condensed letters, using the width axis of the Anybody typeface. `SectionHeading.vue` does the same down the page, based on the order of `sections`.
+- `SpectrumBand.vue` draws the wave on a canvas from `spectrum` in `profile.js`. It moves when a stop is selected, then settles. The layout expects six stops, and the wave is illustrative, not to scale. The flat end stands for the permanently shadowed floor of Shackleton Crater, which gets no direct sunlight (the Moon itself is sunlit).
+- `LightMessage.vue` blinks a short message as on-off keyed bits. Nothing is sent. Keep `BIT_MS` at 180 or more: faster would exceed the WCAG limit of three flashes per second.
+- `TuneButton.vue` shows the approximate wavelength of the accent colour and picks a new palette on click. Purples and magentas have no single wavelength, so it shows "purple".
+
+Visitors who prefer reduced motion get a still wave and an instant, non-blinking message.
 
 ## Random colour palettes
 
@@ -28,7 +39,7 @@ Every page load gets a new harmonic palette, generated once in `PersonalPage/src
 5. Each text colour, the accent included, is darkened (light theme) or lightened (dark theme) until it reaches a WCAG AA contrast of 4.5:1 on every background it appears on, so any random hue stays readable.
 6. Both sets are injected as one `<style id="random-palette">` with `body.body--light` and `body.body--dark` rules. These are more specific than the defaults in `app.scss`, so they take precedence.
 
-The light/dark toggle only switches between the two sets, so the colour stays the same for the whole visit; a reload picks a new one. The visitor's light/dark choice is still remembered in local storage, and until they make one the site follows the operating system setting. The `theme-color` meta tags (mobile browser bar colour) follow the active theme.
+The light/dark toggle only switches between the two sets, so the colour stays the same for the whole visit; a reload or a click on the wavelength button in the header picks a new one. The visitor's light/dark choice is still remembered in local storage, and until they make one the site follows the operating system setting. The `theme-color` meta tags (mobile browser bar colour) follow the active theme.
 
 The values in `app.scss` are fallbacks that apply only if the palette script does not run.
 

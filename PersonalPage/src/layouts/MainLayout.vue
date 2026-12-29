@@ -3,7 +3,6 @@
     <q-header class="site-header">
       <div class="container site-header__inner">
         <router-link to="/" class="brand" aria-label="Home">
-          <span class="brand__mark" aria-hidden="true">AN</span>
           <span class="brand__name">{{ profile.name }}</span>
         </router-link>
 
@@ -20,6 +19,7 @@
         </nav>
 
         <div class="site-header__actions">
+          <TuneButton />
           <ThemeToggle />
           <q-btn
             flat
@@ -109,6 +109,7 @@
 <script>
 import { defineComponent, ref } from "vue";
 import ThemeToggle from "components/ThemeToggle.vue";
+import TuneButton from "components/TuneButton.vue";
 import SocialLinks from "components/SocialLinks.vue";
 import { profile, sections } from "src/data/profile";
 import { scrollToSection } from "src/utils/scroll";
@@ -122,7 +123,7 @@ const pages = [
 export default defineComponent({
   name: "MainLayout",
 
-  components: { ThemeToggle, SocialLinks },
+  components: { ThemeToggle, TuneButton, SocialLinks },
 
   setup() {
     const drawerOpen = ref(false);
@@ -168,25 +169,12 @@ export default defineComponent({
   margin-right: auto;
   color: var(--text);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  white-space: nowrap;
 
   &:hover {
     color: var(--text);
     text-decoration: none;
   }
-}
-
-.brand__mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--border);
 }
 
 .site-nav {
