@@ -163,7 +163,7 @@ export const flashFacts = [
     category: "Award",
     icon: "rocket_launch",
     value: "NASA",
-    text: "Honorable Mention in NASA's Find Me on the Moon challenge, with Selene Squad: a rover built to navigate and map the Shackleton Crater.",
+    text: "Honorable Mention in NASA's Find Me on the Moon challenge, with Selene Squad: a rover designed to navigate and map the Shackleton Crater.",
     cta: "See the award",
     section: "awards",
   },

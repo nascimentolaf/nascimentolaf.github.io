@@ -1,1 +1,0 @@
-import{e as o,a3 as r}from"./index.6d0b9bac.js";function s(){return o(r)}function a(t){const e=document.getElementById(t);return e===null?!1:(e.scrollIntoView({behavior:"smooth",block:"start"}),!0)}export{a as s,s as u};
